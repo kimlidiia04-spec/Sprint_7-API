@@ -1,33 +1,35 @@
 import allure
-import pytest
-import requests
 
-from helpers import YANDEX_SAMOKAT_URL
-
-@allure.step("Отправить запрос на создание заказа")
-def create_order(payload):
-    return requests.post(f"{YANDEX_SAMOKAT_URL}/api/v1/orders", json=payload)
+from data import ORDER_BLACK, ORDER_GREY, ORDER_BLACK_AND_GREY, ORDER_WITHOUT_COLOR
+from helpers import create_order
 
 @allure.feature("Создание заказа")
-@allure.story("Создание заказа с разными цветами")
-@allure.title("Можно создать заказ с разными вариантами цвета")
-@allure.severity(allure.severity_level.CRITICAL)
-@pytest.mark.parametrize("color",[["BLACK"], ["GREY"], ["BLACK", "GREY"], None], ids=["black", "grey", "black_and_grey", "no_color"])
-def test_create_order_with_different_colors(color):
-    payload = {
-        "firstName": "Иван",
-        "lastName": "Петров",
-        "address": "Москва, Тверская, 23",
-        "metroStation": "Тверская",
-        "phone": "+79161234567",
-        "rentTime": 1,
-        "deliveryDate": "2026-09-25",
-        "comment": "Позвонить за 15 минут"
-    }
+class TestCreateOrder:
 
-    if color is not None:
-        payload["color"] = color
+    @allure.story("Создание заказа с чёрным цветом")
+    @allure.title("Можно создать заказ с чёрным цветом")
+    @allure.severity(allure.severity_level.CRITICAL)
+    def test_create_order_with_black_color(self):
+        response = create_order(ORDER_BLACK)
+        assert "track" in response.json()
 
-    response = create_order(payload)
+    @allure.story("Создание заказа с серым цветом")
+    @allure.title("Можно создать заказ с серым цветом")
+    @allure.severity(allure.severity_level.CRITICAL)
+    def test_create_order_with_grey_color(self):
+        response = create_order(ORDER_GREY)
+        assert "track" in response.json()
 
-    assert "track" in response.json()
+    @allure.story("Создание заказа с двумя цветами")
+    @allure.title("Можно создать заказ с чёрным и серым цветами")
+    @allure.severity(allure.severity_level.CRITICAL)
+    def test_create_order_with_black_and_grey_colors(self):
+        response = create_order(ORDER_BLACK_AND_GREY)
+        assert "track" in response.json()
+
+    @allure.story("Создание заказа без цвета")
+    @allure.title("Можно создать заказ без указания цвета")
+    @allure.severity(allure.severity_level.CRITICAL)
+    def test_create_order_without_color(self):
+        response = create_order(ORDER_WITHOUT_COLOR)
+        assert "track" in response.json()

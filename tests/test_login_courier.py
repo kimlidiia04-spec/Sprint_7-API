@@ -2,7 +2,6 @@ import allure
 
 from helpers import generate_random_string, login_courier
 
-
 @allure.feature("Авторизация курьера")
 class TestLoginCourier:
 

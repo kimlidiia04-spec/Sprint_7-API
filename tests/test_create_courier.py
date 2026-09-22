@@ -6,8 +6,7 @@ from helpers import create_courier, get_courier_payload
 @allure.feature("Создание курьера")
 class TestCreateCourier:
 
-    @allure.story("Успешное создание курьера")
-    @allure.title("Можно создать нового курьера")
+    @allure.title("Создать нового курьера")
     @allure.severity(allure.severity_level.CRITICAL)
     def test_create_courier(self, delete_courier):
         payload = get_courier_payload()
